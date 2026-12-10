@@ -10,7 +10,7 @@ import {
   settingsRegionOptions,
 } from '../data/settings';
 import { Button, Card, LoadingState, Modal, Select, StatusBadge } from '../components/ui';
-import { DataBackupPanel, PreferenceToggle, SettingsSection } from '../components/settings';
+import { DataBackupPanel, PreferenceToggle, ResetAccountPanel, SettingsSection } from '../components/settings';
 import { usePwa } from '../components/pwa/pwa-context';
 import type { AppearancePreference, SettingsCurrency, SettingsProfile, SettingsState } from '../types/settings';
 import { cn } from '../lib/utils';
@@ -524,6 +524,7 @@ export function SettingsPage() {
           </SettingsSection>
 
           <SettingsSection id="security" icon="shield-check" eyebrow="Account safety" title="Security & 2FA" description="Review the future security surface without storing passwords, secrets, or real authentication state.">
+            <ResetAccountPanel />
             <div className="flex flex-col gap-4 rounded-2xl border border-border bg-surface p-4 sm:flex-row sm:items-center sm:justify-between"><div className="flex items-start gap-3"><div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-card text-primary"><Icon name="lock" className="text-lg" /></div><div><p className="text-sm font-semibold text-primary">Two-factor authentication</p><p className="mt-1 text-xs text-secondary">{settings.demoTwoFactorEnabled ? 'Demo preference enabled for this session' : 'Not configured in the frontend prototype'}</p><div className="mt-2"><StatusBadge status={settings.demoTwoFactorEnabled ? 'active' : 'inactive'} label={settings.demoTwoFactorEnabled ? 'Demo enabled' : 'Demo only'} /></div></div></div><Button variant="outline" size="sm" leftIcon={<Icon name="key" />} onClick={() => setActiveModal('security')}>Review 2FA</Button></div>
             <p className="mt-4 text-[11px] leading-relaxed text-secondary">Security controls will be connected only when authentication is introduced. This screen does not accept or retain passwords.</p>
           </SettingsSection>
