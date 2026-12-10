@@ -24,7 +24,7 @@ export function PricingPage() {
   };
 
   const card = (plan: PaidPlan, highlight: boolean, note: string) => (
-    <article key={plan} className={`rounded-3xl border p-6 ${highlight ? 'border-accent bg-accent/[0.06] shadow-[0_12px_32px_-12px_rgba(0,0,0,0.18)]' : 'border-border bg-white'}`}>
+    <article key={plan} className={`rounded-3xl border p-6 ${highlight ? 'border-accent bg-accent/[0.06] shadow-[0_12px_32px_-12px_rgba(0,0,0,0.18)]' : 'border-border bg-card'}`}>
       <p className="text-xs font-bold uppercase tracking-[0.14em] text-accent">{PLAN_PRICES[plan].label}</p>
       <p className="mt-3 text-3xl font-bold tracking-tight text-primary">{formatRupiah(PLAN_PRICES[plan].amount)}<span className="text-sm font-medium text-secondary"> {PLAN_PRICES[plan].period}</span></p>
       <p className="mt-2 text-xs leading-5 text-secondary">{note}</p>
@@ -56,7 +56,7 @@ export function PricingPage() {
         </header>
 
         <section className="mt-10 grid gap-4 md:grid-cols-2">
-          <article className="rounded-3xl border border-border bg-white p-6">
+          <article className="rounded-3xl border border-border bg-card p-6">
             <p className="text-xs font-bold uppercase tracking-[0.14em] text-secondary">Gratis</p>
             <p className="mt-3 text-3xl font-bold tracking-tight">Rp0<span className="text-sm font-medium text-secondary"> selamanya</span></p>
             <ul className="mt-5 space-y-2.5 text-sm text-secondary">
@@ -64,7 +64,7 @@ export function PricingPage() {
             </ul>
             {!user && <Link to="/signup" className="mt-6 inline-block rounded-full border border-border px-5 py-2.5 text-sm font-semibold text-primary hover:border-accent/40">Mulai gratis</Link>}
           </article>
-          <article className="rounded-3xl border border-border bg-white p-6">
+          <article className="rounded-3xl border border-border bg-card p-6">
             <p className="text-xs font-bold uppercase tracking-[0.14em] text-accent">Premium membuka</p>
             <ul className="mt-5 space-y-2.5 text-sm text-secondary">
               {PREMIUM_FEATURES.map((f) => <li key={f} className="flex gap-2"><i className="bi bi-gem text-accent" aria-hidden="true" />{f}</li>)}
@@ -78,7 +78,7 @@ export function PricingPage() {
           {card('lifetime', false, 'Sekali bayar untuk akunmu, tanpa perpanjangan. Penarik awal untuk pengguna pertama.')}
         </section>
 
-        <section className="mt-10 rounded-3xl border border-border bg-white p-6 text-sm leading-6 text-secondary">
+        <section className="mt-10 rounded-3xl border border-border bg-card p-6 text-sm leading-6 text-secondary">
           <h2 className="text-base font-bold text-primary">Syarat langganan dan pembatalan</h2>
           <p className="mt-2">Premium aktif sesudah pembayaran terkonfirmasi dan berlaku selama masa langganan yang dipilih. Perpanjangan mengikuti penagihan otomatis Mayar selama langganan belum dibatalkan. Pembatalan menghentikan perpanjangan berikutnya, dan Premium tetap aktif sampai akhir masa yang sudah dibayar. Paket seumur hidup berlaku sekali bayar untuk akun pembeli dan tidak dapat dipindahkan ke akun lain. Harga dapat berubah untuk pembelian baru, perubahan tidak mengubah masa Premium yang sudah dibayar.</p>
           <h2 className="mt-6 text-base font-bold text-primary">Batasan yang perlu kamu tahu</h2>
