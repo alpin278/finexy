@@ -108,6 +108,22 @@ const menuMarkup = { inline_keyboard: [
   [{ text: 'Transaksi Rutin', callback_data: 'finexy:recurring' }],
 ] };
 const backMarkup = { inline_keyboard: [[{ text: 'Kembali', callback_data: 'finexy:menu' }]] };
+async function telegramQuota(db: ReturnType<typeof createClient>, telegramUserId: string, telegramChatId: string, consume: boolean) {
+  try {
+    const { data: integ } = await db.from('user_integrations').select('user_id').eq('provider', 'telegram').eq('external_user_id', telegramUserId).eq('external_chat_id', telegramChatId).eq('status', 'active').is('deleted_at', null).maybeSingle();
+    if (!integ?.user_id) return { userId: null as string | null, premium: false, allowed: true, used: 0, limit: 30 };
+    if (!consume) {
+      const { data: prem } = await db.rpc('is_premium', { p_user: integ.user_id });
+      return { userId: integ.user_id as string, premium: Boolean(prem), allowed: true, used: 0, limit: 30 };
+    }
+    const { data, error } = await db.rpc('consume_telegram_command', { p_user: integ.user_id });
+    if (error || !data) return { userId: integ.user_id as string, premium: false, allowed: true, used: 0, limit: 30 };
+    return { userId: integ.user_id as string, premium: Boolean(data.premium), allowed: Boolean(data.allowed), used: Number(data.used ?? 0), limit: Number(data.limit ?? 30) };
+  } catch {
+    return { userId: null as string | null, premium: false, allowed: true, used: 0, limit: 30 };
+  }
+}
+
 const CALLBACK_ACK_TIMEOUT_MS = 3000;
 const RECURRING_OPERATION_TIMEOUT_MS = 5000;
 const RECURRING_TELEGRAM_TIMEOUT_MS = 5000;
@@ -521,6 +537,16 @@ Deno.serve(async (request) => {
     }
 
     const requested = callback ? callbackAction(callback.data) : isMenuCommand(text) ? 'menu' : null;
+    const quota = await telegramQuota(db, telegramUserId, telegramChatId, claim === 'claimed' && requested !== 'menu');
+    if (quota.userId && (isRecurringCallback || requested === 'recurring') && !quota.premium) {
+      await visibleResponse(botToken, telegramChatId, 'Transaksi berulang adalah fitur Premium. Upgrade untuk membuka semua fitur: https://finexy-alfinnn.vercel.app/harga', backMarkup, callback, requestStartedAt, 'premium_recurring');
+      return finishResponse('ok');
+    }
+    if (quota.userId && claim === 'claimed' && requested !== 'menu' && !quota.allowed) {
+      await visibleResponse(botToken, telegramChatId, `Batas gratis bot Telegram bulan ini sudah tercapai (${quota.used}/${quota.limit} perintah). Catatan dari web tetap gratis tanpa batas. Upgrade Premium untuk bot tanpa batas: https://finexy-alfinnn.vercel.app/harga`, backMarkup, callback, requestStartedAt, 'premium_quota');
+      return finishResponse('ok');
+    }
+
     if (isRecurringMenuCallback) logDiagnostic('recurring_menu_callback', { result: requested === 'recurring' ? 'matched' : 'unmatched', callback_route: requested ?? 'none' });
     const txData = callbackData;
     let session: TransactionSession | null = null; let recurring: RecurringSession | null = null; let transfer: TransferSession | null = null;

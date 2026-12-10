@@ -80,6 +80,21 @@ export function LandingFooter() {
                   Direct Cockpit Preview
                 </Link>
               </li>
+              <li>
+                <Link to="/harga" className="hover:text-primary transition-colors">
+                  Harga dan Premium
+                </Link>
+              </li>
+              <li>
+                <Link to="/privasi" className="hover:text-primary transition-colors">
+                  Kebijakan Privasi
+                </Link>
+              </li>
+              <li>
+                <Link to="/syarat" className="hover:text-primary transition-colors">
+                  Syarat Layanan
+                </Link>
+              </li>
               {import.meta.env.DEV && (
                 <li>
                   <Link to="/loading-preview" className="hover:text-primary transition-colors">

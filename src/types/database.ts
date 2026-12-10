@@ -567,6 +567,18 @@ export type Database = {
           },
         ]
       }
+      subscriptions: {
+        Row: { user_id: string; plan: string; status: string; current_period_start: string | null; current_period_end: string | null; mayar_customer_id: string | null; mayar_subscription_id: string | null; mayar_product_id: string | null; created_at: string; updated_at: string };
+        Insert: { user_id: string; plan?: string; status?: string; current_period_start?: string | null; current_period_end?: string | null; mayar_customer_id?: string | null; mayar_subscription_id?: string | null; mayar_product_id?: string | null; created_at?: string; updated_at?: string };
+        Update: { user_id?: string; plan?: string; status?: string; current_period_start?: string | null; current_period_end?: string | null; mayar_customer_id?: string | null; mayar_subscription_id?: string | null; mayar_product_id?: string | null; created_at?: string; updated_at?: string };
+        Relationships: [];
+      };
+      telegram_usage: {
+        Row: { user_id: string; month: string; command_count: number };
+        Insert: { user_id: string; month: string; command_count?: number };
+        Update: { user_id?: string; month?: string; command_count?: number };
+        Relationships: [];
+      };
       profiles: {
         Row: {
           avatar_url: string | null
@@ -982,6 +994,9 @@ export type Database = {
       [_ in never]: never
     }
     Functions: {
+      my_subscription: { Args: Record<string, never>; Returns: unknown };
+      is_premium: { Args: { p_user: string }; Returns: boolean };
+
       finexy_export_backup: {
         Args: Record<PropertyKey, never>
         Returns: Json

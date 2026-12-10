@@ -29,6 +29,9 @@ import {
   type TelegramDiagnostics,
 } from '../lib/telegram';
 import { useDataInvalidation } from '../context/DataRevalidationContext';
+import { useSubscription, planLabel } from '../lib/billing';
+import { PremiumGate } from '../components/billing/PremiumGate';
+import { Link } from 'react-router-dom';
 import { loadFxCacheStatus, refreshFxRates } from '../lib/fx';
 import { useTheme } from '../context/useTheme';
 import { disablePushNotifications, enablePushNotifications, loadPushNotificationState, pushErrorMessage, type PushNotificationState } from '../lib/push';
@@ -76,6 +79,7 @@ function createInitialSettings(): SettingsState {
 }
 
 export function SettingsPage() {
+  const sub = useSubscription();
   const { canInstall, isIOS, isInstalled, promptInstall } = usePwa();
   const showInstallEntry = canInstall || (isIOS && !isInstalled);
   const location = useLocation();
@@ -398,10 +402,19 @@ export function SettingsPage() {
           </SettingsSection>
 
           <SettingsSection id="data-backup" icon="database" eyebrow="Account data" title="Data &amp; Backup" description="Export a portable copy of your Finexy data or safely restore a Finexy backup into this authenticated account.">
-            <DataBackupPanel />
+            <PremiumGate feature="Backup dan restore data"><DataBackupPanel /></PremiumGate>
           </SettingsSection>
 
-          <SettingsSection id="telegram" icon="wallet2" eyebrow="Connections" title="Telegram" description="Link Telegram to your signed-in Finexy account. This foundation does not expose financial data or accept financial commands.">
+          <SettingsSection id="paket" icon="gem" eyebrow="Langganan" title="Paket Finexy" description="Paket aktifmu dan batas bot Telegram bulan ini.">
+            <div className="flex flex-wrap items-center justify-between gap-3">
+              <div>
+                <p className="text-sm font-semibold text-primary">{sub.loading ? 'Memeriksa paket…' : planLabel(sub.plan)}</p>
+                <p className="mt-1 text-xs text-secondary">{sub.isPremium ? 'Semua fitur Premium terbuka.' : `Bot Telegram bulan ini: ${sub.telegramUsedThisMonth}/${sub.telegramFreeLimit} perintah gratis.`}{sub.currentPeriodEnd ? ` Aktif sampai ${new Date(sub.currentPeriodEnd).toLocaleDateString('id-ID', { day: 'numeric', month: 'long', year: 'numeric' })}.` : ''}</p>
+              </div>
+              <Link to="/harga" className="rounded-full bg-accent px-4 py-2 text-xs font-semibold text-white hover:bg-accent-hover">{sub.isPremium ? 'Lihat paket' : 'Upgrade Premium'}</Link>
+            </div>
+          </SettingsSection>
+          <SettingsSection id="telegram" icon="wallet2" eyebrow="Connections" title="Telegram" description="Hubungkan Telegram untuk mencatat lewat chat. Paket Gratis sampai 30 perintah per bulan, Premium tanpa batas plus notifikasi dan alarm budget.">
             <div className="flex flex-col gap-4 rounded-2xl border border-border bg-surface p-4 sm:flex-row sm:items-center sm:justify-between">
               <div className="flex items-start gap-3">
                 <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-card text-primary">

@@ -43,6 +43,7 @@ export function AppShell({ currentTab, onNavigate, children, className }: AppShe
     { id: 'add-recurring', label: 'Add Recurring Transaction', group: 'Quick actions', icon: 'arrow-repeat', route: '/transactions', action: 'add-recurring' },
     { id: 'export-transactions', label: 'Export Transactions', group: 'Quick actions', icon: 'download', route: '/transactions', action: 'export-transactions' },
     { id: 'data-backup', label: 'Open Data & Backup', group: 'Quick actions', icon: 'database', route: '/settings#data-backup' },
+    { id: 'pricing', label: 'Harga dan Premium', group: 'Navigate', icon: 'gem', route: '/harga' },
   ], []);
 
   const executeCommand = useCallback((command: PaletteCommand) => {

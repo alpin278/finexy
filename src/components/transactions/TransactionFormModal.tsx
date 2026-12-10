@@ -10,6 +10,7 @@ import { Icon } from '../ui/Icon';
 import type { Transaction, TransactionStatus, TransactionType } from '../../types/finance';
 import { transactionStatuses } from '../../data/transactions';
 import { parseAmountNumber } from '../../lib/amount-format';
+import { useSubscription } from '../../lib/billing';
 
 export interface TransactionFormValues {
   type: TransactionType;
@@ -85,6 +86,7 @@ export function TransactionFormModal({
   onSubmit,
   submitting = false,
 }: TransactionFormModalProps) {
+  const { isPremium } = useSubscription();
   const navigate = useNavigate();
   const [values, setValues] = useState<TransactionFormValues>(() => getInitialValues(transaction, categories, wallets));
   const [errors, setErrors] = useState<Partial<Record<keyof TransactionFormValues, string>>>({});
@@ -261,7 +263,7 @@ export function TransactionFormModal({
             </div>
             <button
               type="button"
-              onClick={() => updateValue('splits', values.splits.length ? [] : [{ category: values.category, amount: '' }, { category: '', amount: '' }])}
+              onClick={() => { if (!isPremium) { window.location.assign('/harga'); return; } updateValue('splits', values.splits.length ? [] : [{ category: values.category, amount: '' }, { category: '', amount: '' }]); }}
               className="rounded-full border border-border dark:border-[#383830] bg-card dark:bg-[#262622] px-3 py-1.5 text-xs font-semibold text-primary dark:text-[#D4D4CE] hover:border-accent/40 cursor-pointer"
             >
               {values.splits.length ? 'Use one category' : 'Split transaction'}

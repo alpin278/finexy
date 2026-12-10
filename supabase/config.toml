@@ -1,4 +1,4 @@
-﻿[functions.telegram-webhook]
+[functions.telegram-webhook]
 verify_jwt = false
 
 [functions.telegram-notification-worker]
@@ -16,3 +16,5 @@ verify_jwt = false
 [functions.web-push-notification-worker]
 verify_jwt = false
 
+[functions.mayar-webhook]
+verify_jwt = false

@@ -65,6 +65,12 @@ export function LandingNav() {
             </span>
           </button>
 
+          <Link to="/harga">
+            <Button variant="ghost" size="sm" className="font-semibold text-xs text-primary hover:text-primary">
+              Harga
+            </Button>
+          </Link>
+
           <Link to="/login">
             <Button variant="ghost" size="sm" className="font-semibold text-xs text-primary hover:text-primary">
               Sign In

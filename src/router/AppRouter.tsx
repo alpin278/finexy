@@ -18,6 +18,8 @@ import { NotFoundPage } from '../pages/NotFoundPage';
 import { LoadingPreviewPage } from '../pages/LoadingPreviewPage';
 import { LandingPreviewPage } from '../pages/LandingPreviewPage';
 import { LandingPage } from '../pages/LandingPage';
+import { PricingPage } from '../pages/PricingPage';
+import { PrivacyPage, TermsPage } from '../pages/LegalPages';
 
 export const router = createBrowserRouter([
   ...(import.meta.env.DEV
@@ -52,6 +54,9 @@ export const router = createBrowserRouter([
     path: 'reset-password',
     element: <ResetPasswordPage />,
   },
+  { path: 'harga', element: <PricingPage /> },
+  { path: 'privasi', element: <PrivacyPage /> },
+  { path: 'syarat', element: <TermsPage /> },
   {
     element: <PublicOnlyRoute />,
     children: [

@@ -71,6 +71,7 @@ export function LoginPage() {
       </form>
 
       <p className="mt-6 text-center text-xs text-secondary">New to Finexy? <Link to="/signup" className="font-semibold text-accent hover:text-accent-hover">Create an account</Link></p>
+    <p className="mt-4 text-center text-[11px] text-secondary"><Link to="/harga" className="font-semibold text-accent hover:text-accent-hover">Harga</Link> · <Link to="/privasi" className="font-semibold text-accent hover:text-accent-hover">Privasi</Link> · <Link to="/syarat" className="font-semibold text-accent hover:text-accent-hover">Syarat</Link></p>
     </AuthPageLayout>
   );
 }
